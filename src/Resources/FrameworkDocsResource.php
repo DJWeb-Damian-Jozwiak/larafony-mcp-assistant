@@ -262,6 +262,17 @@ class FrameworkDocsResource
         return $this->loadDoc('utilities/logging.md');
     }
 
+    #[McpResource(
+        uri: 'docs://instant',
+        name: 'instant-docs',
+        description: 'Instant value object for immutable date/time with rich API',
+        mimeType: 'text/markdown',
+    )]
+    public function instant(): string
+    {
+        return $this->loadDoc('utilities/instant.md');
+    }
+
     // ============================================================
     // Async
     // ============================================================
