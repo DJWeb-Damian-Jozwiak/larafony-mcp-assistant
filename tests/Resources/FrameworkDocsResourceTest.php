@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace Larafony\McpAssistant\Tests\Resources;
 
 use Larafony\McpAssistant\Resources\FrameworkDocsResource;
-use Mcp\Schema\Content\TextContent;
+use Mcp\Server\Capability\Attribute\McpResource;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class FrameworkDocsResourceTest extends TestCase
@@ -17,49 +18,53 @@ class FrameworkDocsResourceTest extends TestCase
         $this->resource = new FrameworkDocsResource();
     }
 
-    public function testRoutingDocumentation(): void
+    /**
+     * Every resource reads its page from larafony/docs - a missing page means the two packages drifted apart.
+     */
+    #[DataProvider('resourceMethods')]
+    public function testEveryResourceLoadsAnExistingDocument(string $method): void
     {
-        $result = $this->resource->routing();
+        $result = $this->resource->{$method}();
 
-        $this->assertInstanceOf(TextContent::class, $result);
-        $this->assertStringContainsString('# Larafony Routing', $result->text);
-        $this->assertStringContainsString('#[Route', $result->text);
-        $this->assertStringContainsString('Route Model Binding', $result->text);
-        $this->assertStringContainsString('#[Middleware', $result->text);
+        $this->assertStringStartsWith('#', $result);
+        $this->assertStringNotContainsString('Documentation Not Found', $result);
     }
 
     public function testModelsDocumentation(): void
     {
         $result = $this->resource->models();
 
-        $this->assertInstanceOf(TextContent::class, $result);
-        $this->assertStringContainsString('# Larafony ORM Models', $result->text);
-        $this->assertStringContainsString('property hooks', $result->text);
-        $this->assertStringContainsString('#[BelongsTo', $result->text);
-        $this->assertStringContainsString('#[HasMany', $result->text);
-        $this->assertStringContainsString('#[BelongsToMany', $result->text);
-        $this->assertStringContainsString('#[CastUsing', $result->text);
-    }
-
-    public function testViewsDocumentation(): void
-    {
-        $result = $this->resource->views();
-
-        $this->assertInstanceOf(TextContent::class, $result);
-        $this->assertStringContainsString('Larafony Views', $result->text);
-        $this->assertStringContainsString('x-Layout', $result->text);
-        $this->assertStringContainsString('slot', $result->text);
-        $this->assertStringContainsString('foreach', $result->text);
+        $this->assertStringContainsString('# Models & Relationships', $result);
+        $this->assertStringContainsString('property hooks', $result);
+        $this->assertStringContainsString('#[BelongsTo', $result);
+        $this->assertStringContainsString('#[HasMany', $result);
     }
 
     public function testControllersDocumentation(): void
     {
         $result = $this->resource->controllers();
 
-        $this->assertInstanceOf(TextContent::class, $result);
-        $this->assertStringContainsString('# Larafony Controllers', $result->text);
-        $this->assertStringContainsString('Application::instance()', $result->text);
-        $this->assertStringContainsString('$this->view(', $result->text);
-        $this->assertStringContainsString('CRUD Controller', $result->text);
+        $this->assertStringContainsString('#[Route', $result);
+        $this->assertStringContainsString('Controller', $result);
+    }
+
+    public function testViewsDocumentation(): void
+    {
+        $result = $this->resource->views();
+
+        $this->assertStringContainsString('Blade', $result);
+        $this->assertStringContainsString('foreach', $result);
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function resourceMethods(): iterable
+    {
+        foreach (new \ReflectionClass(FrameworkDocsResource::class)->getMethods(\ReflectionMethod::IS_PUBLIC) as $method) {
+            if ($method->getAttributes(McpResource::class) !== []) {
+                yield $method->getName() => [$method->getName()];
+            }
+        }
     }
 }

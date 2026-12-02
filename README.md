@@ -425,8 +425,8 @@ Create a class in `src/Tools/`:
 
 namespace Larafony\McpAssistant\Tools;
 
-use Mcp\Capability\Attribute\McpTool;
-use Mcp\Capability\Attribute\Schema;
+use Mcp\Server\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\Schema;
 use Mcp\Schema\Content\TextContent;
 
 class MyCustomTool
@@ -453,7 +453,7 @@ Create a class in `src/Resources/`:
 
 namespace Larafony\McpAssistant\Resources;
 
-use Mcp\Capability\Attribute\McpResource;
+use Mcp\Server\Capability\Attribute\McpResource;
 
 class MyResource
 {
@@ -479,8 +479,8 @@ Create a class in `src/Prompts/`:
 
 namespace Larafony\McpAssistant\Prompts;
 
-use Mcp\Capability\Attribute\McpPrompt;
-use Mcp\Capability\Attribute\Schema;
+use Mcp\Server\Capability\Attribute\McpPrompt;
+use Mcp\Server\Capability\Attribute\Schema;
 use Mcp\Schema\Content\PromptMessage;
 use Mcp\Schema\Content\TextContent;
 use Mcp\Schema\Enum\Role;

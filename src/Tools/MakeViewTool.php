@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Larafony\McpAssistant\Tools;
 
 use Larafony\Framework\Web\Config;
-use Mcp\Capability\Attribute\McpTool;
-use Mcp\Capability\Attribute\Schema;
+use Mcp\Server\Capability\Attribute\McpTool;
+use Mcp\Server\Capability\Attribute\Schema;
 use Mcp\Schema\Content\TextContent;
 
 /**

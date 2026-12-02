@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Larafony\McpAssistant\Resources;
 
 use Larafony\Docs\DocsProvider;
-use Mcp\Capability\Attribute\McpResource;
+use Mcp\Server\Capability\Attribute\McpResource;
 
 /**
  * MCP resource exposing framework documentation.

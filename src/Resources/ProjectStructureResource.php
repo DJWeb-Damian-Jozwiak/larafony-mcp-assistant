@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Larafony\McpAssistant\Resources;
 
 use Larafony\Framework\Web\Config;
-use Mcp\Capability\Attribute\McpResource;
+use Mcp\Server\Capability\Attribute\McpResource;
 
 /**
  * MCP resource exposing project structure information.
@@ -114,7 +114,7 @@ TEXT;
                 $className = $prefix . basename($item, '.php');
                 $output .= "- {$className}\n";
 
-                $content = file_get_contents($fullPath);
+                $content = (string) file_get_contents($fullPath);
                 if (preg_match_all('/#\[Route\([\'"]([^\'"]+)[\'"],\s*[\'"]([^\'"]+)[\'"]\)]/', $content, $matches)) {
                     foreach ($matches[0] as $i => $match) {
                         $output .= "    {$matches[2][$i]} {$matches[1][$i]}\n";
@@ -142,7 +142,7 @@ TEXT;
 
         $output = "Application Models\n==================\n\n";
 
-        $files = glob($modelsPath . '/*.php');
+        $files = glob($modelsPath . '/*.php') ?: [];
         foreach ($files as $file) {
             $className = basename($file, '.php');
             $output .= "- {$className}\n";

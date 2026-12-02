@@ -11,8 +11,8 @@
         }
     ],
     "require": {
-        "php": ">=8.5",
-        "larafony/core": "^2.0",
+        "php": ">=8.6",
+        "larafony/core": "^3.0",
         "larafony/docs": "^1.0"
     },
     "require-dev": {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Larafony\McpAssistant\Prompts;
 
-use Mcp\Capability\Attribute\McpPrompt;
-use Mcp\Capability\Attribute\Schema;
+use Mcp\Server\Capability\Attribute\McpPrompt;
+use Mcp\Server\Capability\Attribute\Schema;
 use Larafony\Framework\Web\Config;
 use Mcp\Schema\Content\PromptMessage;
 use Mcp\Schema\Content\TextContent;

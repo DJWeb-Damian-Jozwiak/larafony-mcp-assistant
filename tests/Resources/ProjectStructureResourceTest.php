@@ -6,7 +6,6 @@ namespace Larafony\McpAssistant\Tests\Resources;
 
 use Larafony\Framework\Web\Config;
 use Larafony\McpAssistant\Resources\ProjectStructureResource;
-use Mcp\Schema\Content\TextContent;
 use PHPUnit\Framework\TestCase;
 
 class ProjectStructureResourceTest extends TestCase
@@ -34,21 +33,21 @@ class ProjectStructureResourceTest extends TestCase
     {
         $result = $this->resource->structure();
 
-        $this->assertInstanceOf(TextContent::class, $result);
-        $this->assertStringContainsString('Larafony Project Structure', $result->text);
-        $this->assertStringContainsString('bin/', $result->text);
-        $this->assertStringContainsString('bootstrap/', $result->text);
-        $this->assertStringContainsString('src/', $result->text);
-        $this->assertStringContainsString('resources/', $result->text);
-        $this->assertStringContainsString('#[Route', $result->text);
+        $this->assertIsString($result);
+        $this->assertStringContainsString('Larafony Project Structure', $result);
+        $this->assertStringContainsString('bin/', $result);
+        $this->assertStringContainsString('bootstrap/', $result);
+        $this->assertStringContainsString('src/', $result);
+        $this->assertStringContainsString('resources/', $result);
+        $this->assertStringContainsString('#[Route', $result);
     }
 
     public function testControllersReturnsEmptyWhenNoDirectory(): void
     {
         $result = $this->resource->controllers();
 
-        $this->assertInstanceOf(TextContent::class, $result);
-        $this->assertStringContainsString('No Controllers directory', $result->text);
+        $this->assertIsString($result);
+        $this->assertStringContainsString('No Controllers directory', $result);
     }
 
     public function testControllersListsControllersWithRoutes(): void
@@ -73,17 +72,17 @@ PHP;
 
         $result = $this->resource->controllers();
 
-        $this->assertStringContainsString('UserController', $result->text);
-        $this->assertStringContainsString('GET /users', $result->text);
-        $this->assertStringContainsString('GET /users/{id}', $result->text);
+        $this->assertStringContainsString('UserController', $result);
+        $this->assertStringContainsString('GET /users', $result);
+        $this->assertStringContainsString('GET /users/{id}', $result);
     }
 
     public function testModelsReturnsEmptyWhenNoDirectory(): void
     {
         $result = $this->resource->models();
 
-        $this->assertInstanceOf(TextContent::class, $result);
-        $this->assertStringContainsString('No Models directory', $result->text);
+        $this->assertIsString($result);
+        $this->assertStringContainsString('No Models directory', $result);
     }
 
     public function testModelsListsModelFiles(): void
@@ -96,8 +95,8 @@ PHP;
 
         $result = $this->resource->models();
 
-        $this->assertStringContainsString('User', $result->text);
-        $this->assertStringContainsString('Post', $result->text);
+        $this->assertStringContainsString('User', $result);
+        $this->assertStringContainsString('Post', $result);
     }
 
     private function removeDirectory(string $dir): void
